@@ -9,7 +9,7 @@ Common problems when working with `ci-workflows`.
 **Fix:** Always use the full repository reference with an immutable tag:
 
 ```yaml
-uses: The-Adult-In-The-Room/ci-workflows/.github/actions/setup-node@v2.0.0
+uses: The-Adult-In-The-Room/ci-workflows/.github/actions/setup-node@v2.1.1
 ```
 
 ## Internal refs still point to an old tag
@@ -48,11 +48,21 @@ Update any that do not match the latest release tag.
 - `CI / lint-and-test`
 - `CI / acceptance`
 - `CI / verify`
+- `CI / deploy`
 - `CI / smoke`
+- `CI / rollback`
 - `CI / regression`
 - `CI / lighthouse`
 
 If you rename one, update branch protection in every consumer repo.
+
+## Smoke tests run but the deployment never happens
+
+**Symptom:** The `CI / smoke` check passes or fails, but nothing was deployed.
+
+**Cause:** `smoke.yml` only runs the smoke test suite against a URL. It does not deploy anything. The deploy-and-smoke orchestration lives in `deploy-and-smoke.yml`.
+
+**Fix:** For post-merge deploy + smoke + rollback, use `deploy-and-smoke.yml`. Use `smoke.yml` only when you already have a URL to test against.
 
 ## Lighthouse job fails
 

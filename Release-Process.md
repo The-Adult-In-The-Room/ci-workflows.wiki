@@ -22,6 +22,7 @@ rg "The-Adult-In-The-Room/ci-workflows/.github/.+@v1\.0\.1"
 Files that usually contain self-references:
 
 - `.github/workflows/verify.yml`
+- `.github/workflows/deploy-and-smoke.yml`
 - `.github/workflows/smoke.yml`
 - `.github/workflows/regression.yml`
 - `.github/workflows/dependabot-auto-merge.yml`
