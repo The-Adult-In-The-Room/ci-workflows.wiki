@@ -74,5 +74,5 @@ Once pushed, the tag is immutable. If you discover a problem, cut a new patch re
 - [ ] `npm test` passes
 - [ ] `npm run contract` passes
 - [ ] Tag created and pushed exactly once
-- [ ] Wiki updated if needed
+- [ ] Wiki updated if needed (source files are in `wiki/`; `publish-wiki.yml` syncs them on push to `main` and on published releases)
 - [ ] Consumer migration issues opened for major releases
